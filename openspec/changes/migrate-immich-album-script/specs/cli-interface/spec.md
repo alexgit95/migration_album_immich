@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Paramètres en arguments
-Le script SHALL accepter `--album`, `--src-url`, `--src-key`, `--dst-url`, `--dst-key`, `--src-prefix`, `--dst-prefix`, `--dry-run` et `--version`, et MUST NOT lire de variable d'environnement ni de fichier de configuration.
+Le script SHALL accepter `--album`, `--src-url`, `--src-key`, `--dst-url`, `--dst-key`, `--src-prefix`, `--dst-prefix`, `--dry-run`, `--config` et `--version`, et MUST NOT lire de variable d'environnement.
 
 #### Scenario: Tous les arguments fournis
 - **WHEN** tous les arguments obligatoires sont passés

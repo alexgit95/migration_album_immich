@@ -1,0 +1,10 @@
+# Copier en migration.properties puis : python3 migrate_album.py --config migration.properties
+# Ne pas versionner le fichier contenant les clés API.
+album=Vacances 2023
+src-url=http://192.168.1.10:2283
+src-key=
+dst-url=http://192.168.1.20:2283
+dst-key=
+src-prefix=/media/nas
+dst-prefix=/mnt/synology_photos
+dry-run=true

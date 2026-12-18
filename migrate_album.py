@@ -9,9 +9,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 EXIT_OK, EXIT_FAILURES, EXIT_FATAL = 0, 1, 2
+DEFAULT_SRC_PREFIX = "/media/nas"
+DEFAULT_DST_PREFIX = "/mnt/synology_photos"
+CONFIG_KEYS = {"album", "src-url", "src-key", "dst-url", "dst-key", "src-prefix", "dst-prefix", "dry-run"}
 PAGE_SIZE = 1000
 
 PROMPTS = [
@@ -34,11 +37,42 @@ def parse_args():
     p.add_argument("--src-key", help="clé API de la source")
     p.add_argument("--dst-url", help="URL de l'instance cible")
     p.add_argument("--dst-key", help="clé API de la cible")
-    p.add_argument("--src-prefix", default="/media/nas", help="préfixe des chemins source (défaut: %(default)s)")
-    p.add_argument("--dst-prefix", default="/mnt/synology_photos", help="préfixe des chemins cible (défaut: %(default)s)")
+    p.add_argument("--src-prefix", help=f"préfixe des chemins source (défaut: {DEFAULT_SRC_PREFIX})")
+    p.add_argument("--dst-prefix", help=f"préfixe des chemins cible (défaut: {DEFAULT_DST_PREFIX})")
     p.add_argument("--dry-run", action="store_true", help="aucune écriture, affiche ce qui serait fait")
+    p.add_argument("--config", help="fichier .properties (clé=valeur) ; les arguments passés en ligne de commande priment")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return p.parse_args()
+
+
+def load_properties(path):
+    props = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                line = line.strip()
+                if not line or line[0] in "#!":
+                    continue
+                key, sep, value = line.partition("=")
+                key = key.strip()
+                if not sep or key not in CONFIG_KEYS:
+                    raise FatalError(f"{path}, ligne {n} : clé ou format invalide « {line} »")
+                props[key] = value.strip()
+    except OSError as e:
+        raise FatalError(f"Lecture impossible de {path} : {e.strerror}")
+    return props
+
+
+def apply_config(args):
+    props = load_properties(args.config) if args.config else {}
+    for key in CONFIG_KEYS - {"dry-run"}:
+        attr = key.replace("-", "_")
+        if not getattr(args, attr) and props.get(key):
+            setattr(args, attr, props[key])
+    if props.get("dry-run", "").lower() in ("true", "1", "yes", "oui"):
+        args.dry_run = True
+    args.src_prefix = args.src_prefix or DEFAULT_SRC_PREFIX
+    args.dst_prefix = args.dst_prefix or DEFAULT_DST_PREFIX
 
 
 def fill_missing(args):
@@ -241,6 +275,7 @@ def print_report(args, total, added, already, failures, exists, cover_missing):
 def main():
     args = parse_args()
     try:
+        apply_config(args)
         fill_missing(args)
         args.src_url = normalize_url(args.src_url)
         args.dst_url = normalize_url(args.dst_url)

@@ -4,6 +4,15 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Ajouté
+- Option `--config` pour lire les paramètres depuis un fichier `.properties` (`clé=valeur`) ; les arguments en ligne de commande priment, les valeurs encore manquantes sont demandées au clavier.
+- Fichier `migration.properties.example`.
+
+### Modifié
+- Le fichier de configuration est désormais supporté (il était exclu en 0.1.0).
+
 ## [0.1.0] - 2026-12-18
 
 ### Ajouté

@@ -52,8 +52,23 @@ Puis relancer la même commande sans `--dry-run` pour effectuer la migration.
 | `--dst-key` | oui | Clé API cible |
 | `--src-prefix` | non | Préfixe des chemins source (défaut `/media/nas`) |
 | `--dst-prefix` | non | Préfixe des chemins cible (défaut `/mnt/synology_photos`) |
+| `--config` | non | Fichier `.properties` contenant les paramètres |
 | `--dry-run` | non | Lit tout, n'écrit rien |
 | `--version` | non | Affiche la version |
+
+### Fichier de configuration
+
+Tous les paramètres peuvent être placés dans un fichier `.properties` :
+
+```bash
+cp migration.properties.example migration.properties
+# éditer le fichier, puis :
+python3 migrate_album.py --config migration.properties
+```
+
+Clés acceptées : `album`, `src-url`, `src-key`, `dst-url`, `dst-key`, `src-prefix`, `dst-prefix`, `dry-run` (`true`/`false`). Les lignes commençant par `#` sont ignorées. Un argument de la ligne de commande prime sur le fichier, et ce qui manque encore est demandé au clavier. `migration.properties` est ignoré par git ; les clés API y sont en clair, protégez le fichier (`chmod 600`).
+
+### Prompts
 
 Les arguments obligatoires absents sont demandés au clavier. Les clés sont saisies sans affichage : c'est la méthode recommandée, car une clé passée en argument reste visible dans `ps` et dans l'historique du shell. Sans terminal (cron, pipe), le script échoue en listant les arguments manquants.
 
