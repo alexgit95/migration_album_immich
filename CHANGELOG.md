@@ -4,6 +4,11 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versi
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-18
+
+### Corrigé
+- Documentation : la clé API source requiert aussi la permission `asset.read`.
+
 ## [0.2.0] - 2026-12-18
 
 ### Ajouté

@@ -23,10 +23,10 @@ Raccourci : `http://<instance>/user-settings?isOpen=api-keys`.
 
 | Instance | Permissions à cocher |
 |---|---|
-| Source | `album.read` |
+| Source | `album.read`, `asset.read` |
 | Cible | `asset.read`, `album.read`, `album.create`, `album.update`, `albumAsset.create` |
 
-Selon la version d'Immich, la lecture des assets d'un album peut demander aussi `asset.read` sur la source ; ajoutez-la si le script répond « accès refusé ».
+`asset.read` est obligatoire sur les deux instances : le script lit les photos de l'album source et recherche les photos sur la cible via `/search/metadata`. Sans elle, l'API répond « missing permission asset.read ». Il faut créer une nouvelle clé (les permissions d'une clé existante ne se modifient pas toujours) ou en cocher toutes les permissions.
 
 ## Utilisation
 

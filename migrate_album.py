@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 EXIT_OK, EXIT_FAILURES, EXIT_FATAL = 0, 1, 2
 DEFAULT_SRC_PREFIX = "/media/nas"

@@ -8,7 +8,7 @@ Le dépôt SHALL contenir un `README.md` en français décrivant les prérequis,
 - **THEN** il peut lancer un dry-run puis une migration sans consulter d'autre document
 
 ### Requirement: Procédure de création des clés API
-Le README SHALL expliquer comment créer une clé API sur chaque instance Immich (Paramètres du compte, Clés API, nouvelle clé) et lister les permissions requises : source `album.read` ; cible `asset.read`, `album.read`, `album.create`, `album.update`, `albumAsset.create`.
+Le README SHALL expliquer comment créer une clé API sur chaque instance Immich (Paramètres du compte, Clés API, nouvelle clé) et lister les permissions requises : source `album.read`, `asset.read` ; cible `asset.read`, `album.read`, `album.create`, `album.update`, `albumAsset.create`.
 
 #### Scenario: Création des clés
 - **WHEN** l'utilisateur suit la procédure du README
